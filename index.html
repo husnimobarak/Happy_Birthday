@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+        :root {
+            --primary-color: #ff4081;
+            --secondary-color: #ffd740;
+            --bg-color: #1a1a2e;
+            --text-color: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Canvas for Fireworks */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Start Overlay */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            cursor: pointer;
+            transition: opacity 0.5s ease;
+        }
+
+        #start-overlay h2 {
+            font-size: 2rem;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px #ff6e40, 0 0 20px #ff6e40;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        p.intro-text {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Interactive Card Area */
+        .card-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        /* Surprise Button */
+        .surprise-btn {
+            background: linear-gradient(45deg, #ff4081, #ff80ab);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 64, 129, 0.6);
+        }
+
+        /* --- UPDATED: Solid Output Message Box --- */
+        .hidden-message-box {
+            display: none; /* Hidden until surprise */
+            background-color: #ffffff; /* Solid White */
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 4px solid var(--secondary-color); /* Yellow border */
+            color: #333;
+        }
+
+        .hidden-message-box h3 {
+            font-family: 'Pacifico', cursive;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+        }
+
+        .hidden-message-box p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .card-section { padding: 20px; width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay" onclick="startParty()">
+        <h1>🎁</h1>
+        <h2>Click anywhere to start!</h2>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="container">
+        <h1 id="title">Happy Birthday Sadia, my favourite one!</h1>
+        
+        <div class="card-section">
+            <p class="intro-text">Welcome to your special day!</p>
+            
+            <button class="surprise-btn" onclick="triggerSurprise()">🎁 click here</button>
+
+            <div class="hidden-message-box" id="msg-area">
+                <h3>🎂 Wishing you a great Happy Birthday  🎂</h3>
+                <p>
+                    "On this special day, ektai dua kori Allah’r kache—Tmi jibone onek boro hou. I know tumi onek hard work koro, ar inshaAllah tmr shob shopno puron hobe. Just remember, no matter what happens,always amk tmr pashe pabe. Keep smiling, cause tmr hasi ta shobcheye shundor. Stay happy and blessed, always. ❤️"" 
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // --- 1. Audio Logic (Continuous Loop) ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        const notes = {
+            "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23,
+            "G4": 392.00, "A4": 440.00, "B4": 493.88, "C5": 523.25
+        };
+
+        const melody = [
+            { note: "C4", dur: 0.5 }, { note: "C4", dur: 0.5 }, { note: "D4", dur: 1 }, { note: "C4", dur: 1 }, { note: "F4", dur: 1 }, { note: "E4", dur: 2 },
+            { note: "C4", dur: 0.5 }, { note: "C4", dur: 0.5 }, { note: "D4", dur: 1 }, { note: "C4", dur: 1 }, { note: "G4", dur: 1 }, { note: "F4", dur: 2 },
+        ];
+
+        function playTone(freq, duration, startTime) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start(startTime);
+            gain.gain.setValueAtTime(0.1, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.stop(startTime + duration);
+        }
+
+        function playSong() {
+            let time = audioCtx.currentTime;
+            melody.forEach(m => {
+                playTone(notes[m.note], m.dur * 0.4, time);
+                time += m.dur * 0.5; 
+            });
+        }
+
+        // --- 2. Fireworks Logic ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.friction = 0.95;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y + 0.1;
+                this.alpha -= 0.01;
+            }
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#ff4081', '#ffd740', '#00e5ff', '#76ff03'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 30; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animateFireworks() {
+            requestAnimationFrame(animateFireworks);
+            ctx.globalAlpha = 0.1;
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach((particle, index) => {
+                if (particle.alpha > 0) {
+                    particle.update();
+                    particle.draw();
+                } else {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (Math.random() < 0.05) { 
+                createFirework(Math.random() * canvas.width, Math.random() * canvas.height / 2);
+            }
+        }
+
+        // --- 3. Interaction Logic ---
+        function startParty() {
+            const overlay = document.getElementById('start-overlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.display = 'none'; }, 500);
+            
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            // Loop audio every 6 seconds
+            playSong(); 
+            setInterval(playSong, 6000); 
+
+            animateFireworks();
+        }
+
+        function triggerSurprise() {
+            // Burst Confetti
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4081', '#ffd740']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#00e5ff', '#76ff03']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Show Message Box with animation
+            const msgArea = document.getElementById('msg-area');
+            msgArea.style.display = 'block';
+            msgArea.style.animation = 'pulse 0.5s ease-out';
+            
+            // Change Button Text
+            const btn = document.querySelector('.surprise-btn');
+            btn.textContent = "🎉 Enjoy the Day! 🎉";
+            btn.style.background = "linear-gradient(45deg, #00e5ff, #76ff03)";
+        }
+    </script>
+</body>
+</html>
